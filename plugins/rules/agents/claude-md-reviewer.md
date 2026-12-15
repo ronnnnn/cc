@@ -13,8 +13,8 @@ description: |
   </example>
 
   <example>
-  Context: ユーザーが /claude:init で新規作成した直後
-  user: "/claude:init を実行した"
+  Context: ユーザーが /rules:init で新規作成した直後
+  user: "/rules:init を実行した"
   assistant: "CLAUDE.md が作成されました。内容をレビューして改善点があれば提案します。"
   <reasoning>
   新規作成後の自動レビュー。

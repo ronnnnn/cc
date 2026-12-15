@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "A collection of Claude Code plugins.",
-    "version": "3.21.0"
+    "version": "4.0.0"
   },
   "plugins": [
     {
@@ -37,15 +37,15 @@
       "category": "productivity"
     },
     {
-      "name": "claude",
+      "name": "rules",
       "description": "CLAUDE.md の作成・更新・品質管理、.claude/rules の作成を支援",
-      "version": "3.2.0",
+      "version": "4.0.0",
       "author": {
         "name": "ronnnnn",
         "email": "xxxx.xyzs.xxxx@gmail.com"
       },
-      "source": "./plugins/claude",
-      "homepage": "https://github.com/ronnnnn/cc/tree/main/plugins/claude",
+      "source": "./plugins/rules",
+      "homepage": "https://github.com/ronnnnn/cc/tree/main/plugins/rules",
       "repository": "https://github.com/ronnnnn/cc",
       "license": "MIT",
       "keywords": [

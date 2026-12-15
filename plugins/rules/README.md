@@ -1,4 +1,4 @@
-# Claude Plugin
+# Rules Plugin
 
 CLAUDE.md ファイルの作成・更新・品質管理、.claude/rules の作成を支援する Claude Code plugin です。
 
@@ -8,8 +8,8 @@ CLAUDE.md ファイルの作成・更新・品質管理、.claude/rules の作�
 
 | スキル            | 説明                                                      |
 | ----------------- | --------------------------------------------------------- |
-| `/claude:init`    | CLAUDE.md を新規作成 (プロジェクト分析、テンプレート生成) |
-| `/claude:update`  | CLAUDE.md を精査・最適化 (冗長削除、必須セクション確認)   |
+| `/rules:init`     | CLAUDE.md を新規作成 (プロジェクト分析、テンプレート生成) |
+| `/rules:update`   | CLAUDE.md を精査・最適化 (冗長削除、必須セクション確認)   |
 | `create-rules`    | .claude/rules にプロジェクト固有の規約を抽出・保存        |
 | `claude-md-style` | CLAUDE.md スタイルガイド・ベストプラクティス              |
 
@@ -21,6 +21,8 @@ CLAUDE.md ファイルの作成・更新・品質管理、.claude/rules の作�
 
 ## インストール
 
+バージョン 4.0.0 で、Claude Code の予約語になった `claude@cc` を `rules@cc` に改名しました。旧版を使っている場合は、プラグインの設定を `rules@cc` に切り替え、コマンドの接頭辞を `/claude:` から `/rules:` に変更してください。
+
 ### マーケットプレースから (推奨)
 
 ```bash
@@ -30,13 +32,13 @@ CLAUDE.md ファイルの作成・更新・品質管理、.claude/rules の作�
 # 2. プラグインマネージャーを開く
 /plugin
 
-# 3. Discover タブで "claude" を選択してインストール
+# 3. Discover タブで "rules" を選択してインストール
 ```
 
 または CLI から直接インストール:
 
 ```bash
-/plugin install claude@cc
+/plugin install rules@cc
 ```
 
 **インストールスコープ:**
@@ -50,7 +52,7 @@ CLAUDE.md ファイルの作成・更新・品質管理、.claude/rules の作�
 スコープを指定してインストール:
 
 ```bash
-claude plugin install claude@cc --scope project
+claude plugin install rules@cc --scope project
 ```
 
 ## 使い方
@@ -58,8 +60,8 @@ claude plugin install claude@cc --scope project
 ### CLAUDE.md 新規作成
 
 ```bash
-/claude:init          # 現在のディレクトリに作成
-/claude:init ./path   # 指定パスに作成
+/rules:init          # 現在のディレクトリに作成
+/rules:init ./path   # 指定パスに作成
 ```
 
 **ワークフロー:**
@@ -73,8 +75,8 @@ claude plugin install claude@cc --scope project
 ### CLAUDE.md 更新・最適化
 
 ```bash
-/claude:update          # 現在のディレクトリの CLAUDE.md を更新
-/claude:update ./path   # 指定パスの CLAUDE.md を更新
+/rules:update          # 現在のディレクトリの CLAUDE.md を更新
+/rules:update ./path   # 指定パスの CLAUDE.md を更新
 ```
 
 **ワークフロー:**
@@ -108,7 +110,7 @@ claude plugin install claude@cc --scope project
 ## ファイル構造
 
 ```
-claude/
+rules/
 ├── .claude-plugin/
 │   └── plugin.json          # Plugin マニフェスト
 ├── agents/
@@ -140,17 +142,17 @@ claude/
 ### CLAUDE.md が見つからない
 
 ```bash
-/claude:init  # 新規作成してください
+/rules:init  # 新規作成してください
 ```
 
 ### 必須セクションが不足している
 
 ```bash
-/claude:update  # 自動で追加されます
+/rules:update  # 自動で追加されます
 ```
 
 ### ファイルが肥大化している
 
 ```bash
-/claude:update  # 冗長コンテンツを検出・削除提案します
+/rules:update  # 冗長コンテンツを検出・削除提案します
 ```

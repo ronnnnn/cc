@@ -28,7 +28,7 @@ export default {
       [
         'caffeine',
         'catch-up',
-        'claude',
+        'rules',
         'dev',
         'git',
         'hookify',
