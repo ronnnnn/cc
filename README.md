@@ -43,7 +43,7 @@ Claude Code 内で以下を実行し、マーケットプレースを登録し�
 
 ```shell
 /git:commit          # 変更をコミット
-/git:pr-create       # Draft PR を作成
+/git:pr-create       # 推奨メッセージで自動コミットし、Ready for review の PR を作成
 /git:pr-review       # PR をレビュー
 /claude:init         # CLAUDE.md を新規作成
 /claude:update       # CLAUDE.md を精査・最適化

@@ -82,13 +82,14 @@ claude plugin install git@cc --scope project
 ### PR 作成
 
 ```bash
-/git:pr-create              # 現在のブランチから Draft PR を作成
+/git:pr-create              # 現在のブランチから PR を作成
 /git:pr-create --base main  # ベースブランチを指定
 ```
 
 **自動処理:**
 
-- **常に Draft PR として作成**
+- 未コミットの変更があれば、最も推奨するメッセージ (候補 1) で確認なしにコミット
+- Ready for review で PR を作成
 - PR タイトルは **Conventional Commits** 形式 (commitlint 設定があれば準拠)
 - `.github/PULL_REQUEST_TEMPLATE.md` に準拠した description
 - リポジトリのラベルから適切なものを自動選択
