@@ -8,7 +8,7 @@ description: プラグインまたはマーケットプレースのバージョ�
 ## 引数
 
 - `$ARGUMENTS` の形式: `<target> <version>` (省略可能)
-  - `<target>`: プラグイン名 (git, claude, catch-up) または `marketplace`
+  - `<target>`: プラグイン名 (git, rules, catch-up) または `marketplace`
   - `<version>`: 新しいバージョン (例: 1.6.0)
 
 ## 作業開始前の準備
@@ -31,7 +31,7 @@ TaskCreate({ subject: "完了報告", description: "更新結果を報告", acti
 1. `git diff --cached --name-only` と `git diff --name-only` で変更ファイル一覧を取得
 2. 変更されたファイルのパスから target を推測:
    - `plugins/git/` 配下のファイルが変更 → target は `git`
-   - `plugins/claude/` 配下のファイルが変更 → target は `claude`
+   - `plugins/rules/` 配下のファイルが変更 → target は `rules`
    - `plugins/catch-up/` 配下のファイルが変更 → target は `catch-up`
    - 複数のプラグインが変更されている場合 → 各プラグインを順に更新
    - `.claude-plugin/marketplace.json` のみ変更 → target は `marketplace`

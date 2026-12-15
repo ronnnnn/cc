@@ -7,7 +7,7 @@
 | プラグイン                     | 説明                                                                       |
 | :----------------------------- | :------------------------------------------------------------------------- |
 | [git](./plugins/git)           | Git/GitHub ワークフロー (コミット、PR 作成・レビュー・修正・監視、CI 分析) |
-| [claude](./plugins/claude)     | CLAUDE.md の作成・更新・品質管理、`.claude/rules` の作成                   |
+| [rules](./plugins/rules)       | CLAUDE.md の作成・更新・品質管理、`.claude/rules` の作成                   |
 | [catch-up](./plugins/catch-up) | 技術・ツール・フレームワークの最新バージョン取得と技術調査                 |
 | [dev](./plugins/dev)           | 開発支援 (コードコメント追加、行動計画作成、並列タスク実行)                |
 | [hookify](./plugins/hookify)   | ユーザー定義ルールで Claude Code のアクションを警告・ブロック              |
@@ -43,10 +43,10 @@ Claude Code 内で以下を実行し、マーケットプレースを登録し�
 
 ```shell
 /git:commit          # 変更をコミット
-/git:pr-create       # Draft PR を作成
+/git:pr-create       # 推奨メッセージで自動コミットし、Ready for review の PR を作成
 /git:pr-review       # PR をレビュー
-/claude:init         # CLAUDE.md を新規作成
-/claude:update       # CLAUDE.md を精査・最適化
+/rules:init          # CLAUDE.md を新規作成
+/rules:update        # CLAUDE.md を精査・最適化
 /dev:plan            # 行動計画を作成
 /dev:do              # 複数タスクを並列実行
 /hookify:hookify     # hookify ルールを作成
@@ -104,7 +104,7 @@ CI では `plugins/**` に変更がある PR を開いたとき (opened のみ�
 
 ```
 feat(git): PR 作成スキルを追加
-fix(claude): CLAUDE.md 生成時のテンプレート修正
+fix(rules): CLAUDE.md 生成時のテンプレート修正
 ```
 
 ## ライセンス
