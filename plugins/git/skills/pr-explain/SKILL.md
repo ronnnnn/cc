@@ -11,9 +11,6 @@ allowed-tools:
   - Write
   - LSP
   - Skill
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
 ---
 
 # PR 解説ワークフロー
@@ -30,20 +27,6 @@ PR の変更内容を包括的に収集・分析し、対応概要・背景説�
 6. **文体・図示は `references/writing-guide.md` に従う** - 読み物としての流れ、トイデータの作り方、図の指針
 7. **理解しやすい順序で解説する** - コードの変更順ではなく、処理の流れやアーキテクチャの観点から説明
 8. **レビュー議論は背景・実装に自然に統合する** - 独立セクションにせず、関連する文脈に織り込む
-
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "解説対象と出力形態の特定", description: "引数、ローカル変更、PR、直近コミットの優先度で対象を特定し、--html の有無を判定", activeForm: "解説対象を特定中" })
-TaskCreate({ subject: "PR 情報の収集", description: "メタデータ、diff、レビューコメント、PR コメントを収集", activeForm: "PR 情報を収集中" })
-TaskCreate({ subject: "背景の探索", description: "変更対象の呼び出し元・依存先・類似実装を LSP で探索し既存システムを把握", activeForm: "背景を探索中" })
-TaskCreate({ subject: "解説の作成", description: "対応概要・背景・直感・実装の 4 セクションで解説を執筆", activeForm: "解説を作成中" })
-TaskCreate({ subject: "出力", description: "コマンドラインに出力、または --html 指定時は docs-html へ委譲", activeForm: "出力中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 

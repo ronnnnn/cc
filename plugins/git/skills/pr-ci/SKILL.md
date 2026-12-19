@@ -11,9 +11,6 @@ allowed-tools:
   - Write
   - AskUserQuestion
   - Task
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
 ---
 
 # PR CI 失敗の調査・修正ワークフロー
@@ -29,26 +26,6 @@ PR の CI が失敗した際に、原因を調査し修正を行う。
 5. **コミットメッセージ・返信コメントの言語は対象リポジトリに従う** - 既存の PR やコミット履歴を確認し、リポジトリで使用されている言語に合わせる
 6. **日本語でコミットメッセージを書く場合は `japanese-text-style` スキルに従う**
 7. **修正は CI を通すために必要な最小限に留める**
-
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "PR の特定", description: "引数または現在のブランチから PR を特定", activeForm: "PR を特定中" })
-TaskCreate({ subject: "CI 失敗の調査", description: "ci-analyzer subagent で失敗原因を分析", activeForm: "CI 失敗を調査中" })
-TaskCreate({ subject: "分析結果の提示と修正方針の承認", description: "ユーザーに分析結果を提示し修正方針の承認を得る", activeForm: "分析結果を提示中" })
-TaskCreate({ subject: "コード修正の実行", description: "承認された修正方針に基づいてコードを修正", activeForm: "コードを修正中" })
-TaskCreate({ subject: "修正の検証", description: "修正後にローカルで検証可能なコマンドを実行", activeForm: "修正を検証中" })
-TaskCreate({ subject: "変更のステージング", description: "修正したファイルを git add でステージング", activeForm: "変更をステージング中" })
-TaskCreate({ subject: "コミットメッセージの生成", description: "commit-proposer subagent でメッセージ候補を生成", activeForm: "コミットメッセージを生成中" })
-TaskCreate({ subject: "コミット前の承認確認", description: "ユーザーにコミットの承認を求める", activeForm: "コミット承認を確認中" })
-TaskCreate({ subject: "コミットの実行", description: "承認されたメッセージでコミット", activeForm: "コミットを実行中" })
-TaskCreate({ subject: "プッシュの実行", description: "git push でリモートに反映", activeForm: "プッシュを実行中" })
-TaskCreate({ subject: "完了報告", description: "修正結果を報告", activeForm: "完了報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 

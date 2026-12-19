@@ -11,9 +11,6 @@ allowed-tools:
   - Write
   - AskUserQuestion
   - Task
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
 ---
 
 # PR レビュー修正ワークフロー
@@ -32,30 +29,6 @@ PR のレビューコメントを確認し、必要な修正を行う。
 8. **修正は最小限に留める** - レビュー指摘以外の変更は含めない
 9. **レビューかどうかを判断してから返信する** - コメント・レビュー本文が、コードや PR への指摘・提案・質問を含むレビューかを最初に判定する。レビューでないもの (レビューを実行できなかった旨の bot 通知、指摘を含まないサマリー、指摘のない LGTM 等) には返信せず、対応済みマークのみ付ける (判定基準はステップ 3)
 10. **返信には対応内容と理由だけを簡潔に書く** - お礼 (「ご指摘ありがとうございます」等)、謝罪、「ご意見があればお知らせください」のような挨拶・定型句は書かない
-
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "PR の特定", description: "引数または現在のブランチから PR を特定", activeForm: "PR を特定中" })
-TaskCreate({ subject: "未対応のレビューを取得", description: "GraphQL で isResolved: false のスレッドと未対応のレビュー本文 (review body) を取得", activeForm: "レビューを取得中" })
-TaskCreate({ subject: "レビューコメントの分析とファクトチェック", description: "各コメントの妥当性を判断し、技術的主張をファクトチェック", activeForm: "レビューコメントを分析・ファクトチェック中" })
-TaskCreate({ subject: "修正計画の提示", description: "ユーザーに修正計画の承認を求める", activeForm: "修正計画を提示中" })
-TaskCreate({ subject: "コード修正の実行", description: "承認された修正を適用", activeForm: "コードを修正中" })
-TaskCreate({ subject: "変更のステージング", description: "修正したファイルを git add でステージング", activeForm: "変更をステージング中" })
-TaskCreate({ subject: "コミットメッセージの生成", description: "commit-proposer subagent でメッセージ候補を生成", activeForm: "コミットメッセージを生成中" })
-TaskCreate({ subject: "コミット前の承認確認", description: "ユーザーにコミットの承認を求める", activeForm: "コミット承認を確認中" })
-TaskCreate({ subject: "コミットの実行", description: "承認されたメッセージでコミット", activeForm: "コミットを実行中" })
-TaskCreate({ subject: "プッシュの実行", description: "git push でリモートに反映", activeForm: "プッシュを実行中" })
-TaskCreate({ subject: "返信コメントの作成", description: "各レビューコメントへの返信を作成", activeForm: "返信コメントを作成中" })
-TaskCreate({ subject: "返信・resolve の承認確認", description: "ユーザーに返信と resolve の承認を求める", activeForm: "返信・resolve の承認を確認中" })
-TaskCreate({ subject: "返信の投稿・スレッド resolve", description: "返信投稿とスレッド resolve を実行", activeForm: "返信投稿・スレッド resolve 中" })
-TaskCreate({ subject: "レビュー再リクエスト", description: "bot 以外・未 approve のレビュワーにレビュー再リクエストを送信", activeForm: "レビュー再リクエスト中" })
-TaskCreate({ subject: "完了報告", description: "修正結果を報告", activeForm: "完了報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 

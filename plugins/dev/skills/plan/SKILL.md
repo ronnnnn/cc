@@ -8,23 +8,6 @@ argument-hint: '<資料のパスや URL>'
 
 引数として渡された資料 (ファイル、URL、PR、設計書等) を分析し、アトミックな粒度のタスクに分解した行動計画を作成する。
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "資料の読み込みと分析", description: "引数として渡された資料を読み込み、スコープと要件を把握", activeForm: "資料を分析中" })
-TaskCreate({ subject: "要件の明確化", description: "不明点を AskUserQuestion でインタビューし、要件を明確化", activeForm: "要件を明確化中" })
-TaskCreate({ subject: "出力先の確認", description: "AskUserQuestion で行動計画の出力先を尋ねる", activeForm: "出力先を確認中" })
-TaskCreate({ subject: "アトミックなタスクへの分解", description: "資料をアトミックな粒度のタスクに分解し、実行主体を分類", activeForm: "タスクを分解中" })
-TaskCreate({ subject: "依存関係の整理とフェーズ構成", description: "タスク間の依存関係を整理し、フェーズにまとめる", activeForm: "フェーズを構成中" })
-TaskCreate({ subject: "行動計画の出力", description: "フェーズごとにファイルを分割して出力", activeForm: "行動計画を出力中" })
-TaskCreate({ subject: "レビューと修正", description: "ユーザーのフィードバックに基づき行動計画を修正", activeForm: "行動計画を修正中" })
-TaskCreate({ subject: "完了報告", description: "作成ファイル一覧、タスクサマリー、クリティカルパスを報告", activeForm: "完了報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
-
 ## 処理フロー
 
 ### Step 1: 資料の読み込みと分析

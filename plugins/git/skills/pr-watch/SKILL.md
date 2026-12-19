@@ -11,9 +11,6 @@ allowed-tools:
   - Write
   - Monitor
   - Task
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
   - TaskStop
 ---
 
@@ -106,19 +103,6 @@ Monitor スクリプトが stdout に出力するイベント。各行が 1 イ�
 - `PR_UPDATES`: PR タイトル・description の更新回数
 - `CONFLICT_RESOLVES`: コンフリクト解消回数
 - `RE_REQUESTED_REVIEWERS`: レビュー再リクエスト済みユーザーのリスト
-
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のタスクを登録する:
-
-```
-TaskCreate({ subject: "PR の特定", description: "引数または現在のブランチから PR を特定", activeForm: "PR を特定中" })
-TaskCreate({ subject: "監視方式の決定とセットアップ", description: "Monitor 利用可否を判定し、Monitor またはポーリングをセットアップ", activeForm: "監視をセットアップ中" })
-TaskCreate({ subject: "監視・イベント対応", description: "監視を継続し、検出したレビュー/CI 失敗/コンフリクトに対応", activeForm: "PR を監視中" })
-TaskCreate({ subject: "監視終了・完了報告", description: "監視結果を集計して報告", activeForm: "完了報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 

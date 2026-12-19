@@ -10,9 +10,6 @@ allowed-tools:
   - Glob
   - Grep
   - Task
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
   - TeamCreate
   - TeamDelete
   - SendMessage
@@ -29,19 +26,6 @@ allowed-tools:
 2. **各タスクは独立して実行** - タスク間の依存関係がある場合は順序を考慮
 3. **結果を集約して報告** - 全タスクの完了後にサマリを提示
 4. **失敗したタスクは明示的に報告** - 成功・失敗を区別して報告
-
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "タスクの分析と分割", description: "引数からタスクを抽出・分類", activeForm: "タスクを分析中" })
-TaskCreate({ subject: "アプローチ判定", description: "subagent / agent teams を選択", activeForm: "アプローチを判定中" })
-TaskCreate({ subject: "タスクの並列実行", description: "選択したアプローチで並列実行", activeForm: "タスクを並列実行中" })
-TaskCreate({ subject: "結果の集約と報告", description: "全タスクの結果をまとめて報告", activeForm: "結果を集約中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 
@@ -128,7 +112,7 @@ Task({
 
 1. **B-1.** `TeamCreate` でチームを作成
 2. **B-2.** 各タスクに対して `Task` (team_name, name 指定) で teammate を**単一メッセージ内で並列起動**
-3. **B-3.** `TaskList` で全 teammate の完了を待機 (SendMessage は自動配信)
+3. **B-3.** 各 teammate の最終報告を集める。未報告で停止した場合は idle 通知を確認する
 4. **B-4.** 全 teammate に `shutdown_request` → `TeamDelete`
 
 **フォールバック:** TeamCreate 失敗 → パターン A / 全 teammate 失敗 → パターン A / 一部失敗 → 残りの結果で続行

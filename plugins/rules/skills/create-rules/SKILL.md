@@ -7,22 +7,6 @@ description: プロジェクト固有のベストプラクティスや規約を�
 
 プロジェクトのコード変更やコードベースを分析し、プロジェクト固有のベストプラクティスや規約を `.claude/rules/` ファイルとして抽出・保存する。
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "分析対象の特定", description: "PR URL、staged/unstaged diff、または AskUserQuestion でスコープを決定", activeForm: "分析対象を特定中" })
-TaskCreate({ subject: "既存ルールの確認", description: ".claude/rules/ の既存ファイルを把握", activeForm: "既存ルールを確認中" })
-TaskCreate({ subject: "コード分析と規約抽出", description: "プロジェクト固有の規約を抽出", activeForm: "コードを分析中" })
-TaskCreate({ subject: "ルールファイルの設計", description: "paths スコープとファイル分割を設計", activeForm: "ルールファイルを設計中" })
-TaskCreate({ subject: "ルールファイルの作成・更新", description: "ルールファイルを作成または更新", activeForm: "ルールファイルを作成中" })
-TaskCreate({ subject: "既存ルールとの統合検討", description: "分割・統合・更新の必要性を検討", activeForm: "統合を検討中" })
-TaskCreate({ subject: "結果の確認", description: "作成・更新したルールファイルの最終確認", activeForm: "結果を確認中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
-
 ## 処理フロー
 
 ### Step 1: 分析対象の特定

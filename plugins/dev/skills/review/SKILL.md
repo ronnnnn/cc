@@ -9,9 +9,6 @@ allowed-tools:
   - Glob
   - Grep
   - Task
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
   - TeamCreate
   - TeamDelete
   - SendMessage
@@ -29,21 +26,6 @@ allowed-tools:
 4. **レビュー・修正を繰り返す** - 修正がなくなるまで
 5. **最終結果のサマリを報告する**
 6. **自動修正は lead (メインセッション) のみが実行する** - Agent Teams 使用時も teammate はファイル編集しない
-
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "ローカル差分の取得", description: "git diff HEAD で全変更を取得", activeForm: "差分を取得中" })
-TaskCreate({ subject: "アプローチ判定", description: "変更量・内容に基づいて subagent / agent teams を選択", activeForm: "アプローチを判定中" })
-TaskCreate({ subject: "並列レビューの実行", description: "選択したアプローチで並列レビュー", activeForm: "並列レビューを実行中" })
-TaskCreate({ subject: "自動修正の実行", description: "修正が必要な指摘を自動修正", activeForm: "自動修正を実行中" })
-TaskCreate({ subject: "再レビュー", description: "修正後に再度レビュー (最大 3 回)", activeForm: "再レビューを実行中" })
-TaskCreate({ subject: "完了報告", description: "修正サマリと残課題を報告", activeForm: "完了報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 
@@ -307,10 +289,7 @@ git diff HEAD
 1. **[SEVERITY]** [file:line] - 説明
    - 問題: ...
    - 推奨: ...
-\`\`\`
-
-### 5. タスク完了
-TaskUpdate で自分のタスクを completed に更新する。`
+\`\`\``
 })
 ```
 
@@ -355,10 +334,7 @@ git diff HEAD
 1. **[SEVERITY]** [file:line] - 説明
    - 問題: ...
    - 推奨: ...
-\`\`\`
-
-### 5. タスク完了
-TaskUpdate で自分のタスクを completed に更新する。`
+\`\`\``
 })
 ```
 
@@ -403,10 +379,7 @@ git diff HEAD
 1. **[SEVERITY]** [file:line] - 説明
    - 問題: ...
    - 推奨: ...
-\`\`\`
-
-### 5. タスク完了
-TaskUpdate で自分のタスクを completed に更新する。`
+\`\`\``
 })
 ```
 
@@ -447,17 +420,14 @@ stdout をレビュー結果として使う。コマンドが non-zero で終了
 
 1. ToolSearch で確認: \`select:mcp__codex__codex\`
 2. 利用可能なら \`mcp__codex__codex\` を \`prompt: "/review"\`, \`profile: "review"\`, \`cwd: "<対象ディレクトリの絶対パス>"\` で呼び出す
-3. それも利用不可の場合は、その旨を lead に SendMessage で報告し、タスクを完了する
+3. それも利用不可の場合は、その旨を lead に SendMessage で報告して終了する
 
 ### 4. 結果の送信
 Codex の出力を lead に SendMessage で送信する。severity マッピング:
 - critical, severe, security → CRITICAL
 - bug, error, high → HIGH
 - warning, medium → MEDIUM
-- info, suggestion, nit → LOW
-
-### 5. タスク完了
-TaskUpdate で自分のタスクを completed に更新する。`
+- info, suggestion, nit → LOW`
 })
 ```
 
@@ -476,7 +446,7 @@ Task({
 ### 1. Antigravity MCP の利用可能性確認
 ToolSearch で確認: \`select:mcp__antigravity__ask-antigravity\`
 
-利用不可の場合は、その旨を lead に SendMessage で報告し、タスクを完了する。
+利用不可の場合は、その旨を lead に SendMessage で報告して終了する。
 
 ### 2. Antigravity MCP でレビュー
 \`mcp__antigravity__ask-antigravity\` を \`prompt: "<対象ディレクトリの絶対パス> のローカル変更差分 (git diff HEAD) をレビューし、バグ・セキュリティ・パフォーマンス・可読性・テストの観点で file:line 付きの指摘を返してください"\` で呼び出す (必要に応じて \`includeDirs\` で関連ディレクトリを追加する)。
@@ -486,16 +456,13 @@ Antigravity の出力を lead に SendMessage で送信する。severity マッ�
 - critical, severe, security → CRITICAL
 - bug, error, high → HIGH
 - warning, medium → MEDIUM
-- info, suggestion, nit → LOW
-
-### 4. タスク完了
-TaskUpdate で自分のタスクを completed に更新する。`
+- info, suggestion, nit → LOW`
 })
 ```
 
 ##### B-3. 結果の収集
 
-TaskList で全 reviewer タスクの完了を待機する。各 reviewer からの SendMessage は自動的に配信される。
+起動した各 reviewer から SendMessage で最終結果または利用不可の報告を受け取る。途中の情報共有や MCP への切り替え通知は完了報告に数えない。最終報告がないまま停止した場合は idle 通知の最終回答を使う。エラー終了や回答の欠落は失敗として扱い、そのメンバーの待機を打ち切る。
 
 ##### B-4. 結果の統合
 

@@ -31,19 +31,6 @@ context: fork
 - Google Cloud に関する内容は google-developer-knowledge MCP (`mcp__google-developer-knowledge__*`) が最優先
 - Claude Code に関する内容は claude-code-guide agent (`subagent_type: "claude-code-guide"`) が最優先
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "調査対象の分類", description: "リクエストをカテゴリに分類し、使用するソースを決定", activeForm: "調査対象を分類中" })
-TaskCreate({ subject: "subagent の起動", description: "Task ツールで調査用 subagent を起動", activeForm: "subagent を起動中" })
-TaskCreate({ subject: "ソースからの情報取得", description: "優先順位に基づいてソースから情報を取得", activeForm: "情報を取得中" })
-TaskCreate({ subject: "結果の構造化", description: "調査結果を構造化してまとめる", activeForm: "結果を構造化中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
-
 ## 調査手順
 
 ### 1. 調査対象の分類

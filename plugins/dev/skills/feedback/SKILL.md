@@ -11,9 +11,6 @@ allowed-tools:
   - Grep
   - Task
   - AskUserQuestion
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
 ---
 
 # フィードバック検証・反映ワークフロー
@@ -36,22 +33,6 @@ allowed-tools:
 2. **差分** - 現在のブランチに応じて取得方法を切り替える (デフォルトブランチは `origin/HEAD` から検出し、`main` は決め打ちしない):
    - **デフォルトブランチ以外**: 分岐元 (merge-base) から現在のブランチまでの差分
    - **デフォルトブランチ**: staged + unstaged の差分
-
-## 作業開始前の準備
-
-指摘が 3 件以上、または検証に複数ファイルの確認が必要な場合は TaskCreate でステップを管理する。1〜2 件の単純な検証ならタスク登録なしで直接進める。
-
-タスク登録する場合は、まず TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。
-
-```
-TaskCreate({ subject: "フィードバックの取得と分割", description: "引数 (なければ確認) を個別の指摘単位に分割", activeForm: "フィードバックを整理中" })
-TaskCreate({ subject: "現在のコンテキストの収集", description: "セッション方針とブランチ差分を取得", activeForm: "コンテキストを収集中" })
-TaskCreate({ subject: "各指摘の検証と判定", description: "妥当性・スコープ・方針整合性を判定し分類", activeForm: "指摘を検証中" })
-TaskCreate({ subject: "修正の実施", description: "修正対象と判定した指摘を反映", activeForm: "修正を実施中" })
-TaskCreate({ subject: "完了報告", description: "判定結果と対応内容をまとめて報告", activeForm: "完了報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 

@@ -11,19 +11,6 @@ description: プラグインまたはマーケットプレースのバージョ�
   - `<target>`: プラグイン名 (git, rules, catch-up) または `marketplace`
   - `<version>`: 新しいバージョン (例: 1.6.0)
 
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "対象と変更内容の特定", description: "引数または git diff から対象プラグインとバージョンを特定", activeForm: "対象を特定中" })
-TaskCreate({ subject: "現在のバージョンの確認", description: "plugin.json と marketplace.json の現在のバージョンを確認", activeForm: "現在のバージョンを確認中" })
-TaskCreate({ subject: "バージョンの更新", description: "plugin.json と marketplace.json のバージョンを更新", activeForm: "バージョンを更新中" })
-TaskCreate({ subject: "完了報告", description: "更新結果を報告", activeForm: "完了報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
-
 ## 実行手順
 
 ### 引数がない場合: 変更差分から推測

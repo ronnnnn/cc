@@ -8,9 +8,6 @@ allowed-tools:
   - Read
   - Glob
   - Grep
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
 ---
 
 # Worktree 構成への変換ワークフロー
@@ -40,21 +37,6 @@ hoge/
 ├── bare.git/
 └── main/
 ```
-
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "対象ディレクトリの検証", description: "Git リポジトリであること、未変換であることを確認", activeForm: "ディレクトリを検証中" })
-TaskCreate({ subject: "現在のブランチ名を取得", description: "branch --show-current でブランチ名を取得", activeForm: "ブランチ名を取得中" })
-TaskCreate({ subject: "未コミットの変更を確認", description: "変更がある場合はユーザーに警告", activeForm: "未コミット変更を確認中" })
-TaskCreate({ subject: "worktree 構成への変換", description: "bare.git 作成、ファイル退避、worktree 追加、ファイル復元を一括実行", activeForm: "worktree 構成に変換中" })
-TaskCreate({ subject: "結果の確認", description: "worktree list とディレクトリ構成を確認", activeForm: "変換結果を確認中" })
-TaskCreate({ subject: "完了報告", description: "変換結果を報告", activeForm: "完了報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 

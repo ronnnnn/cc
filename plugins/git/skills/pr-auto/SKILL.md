@@ -11,9 +11,6 @@ allowed-tools:
   - Grep
   - Skill
   - Task
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
 ---
 
 # PR 自動化ワークフロー
@@ -31,23 +28,6 @@ allowed-tools:
 7. **PR テンプレートがある場合は必ず準拠する**
 8. **ラベルはリポジトリに存在するもののみ使用する**
 9. **open 後は pr-watch スキルに監視を委譲する** - 監視ロジックは pr-watch を Skill ツールで呼び出して再利用し、本スキル内に重複定義しない
-
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "事前確認", description: "ブランチ状態、リモート差分、対象リポジトリの言語を確認", activeForm: "事前確認を実行中" })
-TaskCreate({ subject: "未コミット変更の自動コミット", description: "変更がある場合のみ commit-proposer で生成して確認なしでコミット", activeForm: "未コミット変更を自動コミット中" })
-TaskCreate({ subject: "リモートへのプッシュ", description: "未プッシュコミットがある場合のみ git push を実行", activeForm: "リモートへプッシュ中" })
-TaskCreate({ subject: "PR テンプレートの確認", description: "PULL_REQUEST_TEMPLATE.md を探索・読み込み", activeForm: "PR テンプレートを確認中" })
-TaskCreate({ subject: "PR タイトル・description の生成", description: "コミットが 1 つならそのメッセージを使用、2 つ以上なら commit-proposer subagent で生成", activeForm: "PR タイトル・description を生成中" })
-TaskCreate({ subject: "ラベルの選択", description: "リポジトリのラベル一覧から適切なものを選択", activeForm: "ラベルを選択中" })
-TaskCreate({ subject: "ready for review PR の作成", description: "gh pr create で Draft を付けずに PR を作成 (既存 Draft があれば ready 化)", activeForm: "ready for review PR を作成中" })
-TaskCreate({ subject: "pr-watch への引き継ぎ", description: "Skill ツールで pr-watch を呼び出し PR 番号を渡す", activeForm: "pr-watch へ引き継ぎ中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 
