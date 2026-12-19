@@ -8,9 +8,6 @@ allowed-tools:
   - Glob
   - Grep
   - Bash
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
   - AskUserQuestion
 ---
 
@@ -24,22 +21,6 @@ allowed-tools:
 2. **簡潔さ優先** - コンテキストウィンドウを消費するため、必要最小限の情報のみ
 3. **必須セクションを含める** - 日本語スタイリング、コード参照、技術調査優先順位
 4. **ユーザー承認を得てから書き込む**
-
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "プロジェクト構造の分析", description: "パッケージマネージャー/ビルドツールを検出", activeForm: "プロジェクト構造を分析中" })
-TaskCreate({ subject: "技術スタックの検出", description: "設定ファイルからスタックを検出", activeForm: "技術スタックを検出中" })
-TaskCreate({ subject: "既存 CLAUDE.md の確認", description: "既存ファイルの有無を確認", activeForm: "既存 CLAUDE.md を確認中" })
-TaskCreate({ subject: "テンプレート生成", description: "必須セクションを含むテンプレートを生成", activeForm: "テンプレートを生成中" })
-TaskCreate({ subject: "ユーザー承認", description: "生成内容の承認を求める", activeForm: "ユーザー承認を確認中" })
-TaskCreate({ subject: "ファイル書き込み", description: "承認後に CLAUDE.md を作成", activeForm: "ファイルを書き込み中" })
-TaskCreate({ subject: "完了報告", description: "作成結果を報告", activeForm: "完了報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 

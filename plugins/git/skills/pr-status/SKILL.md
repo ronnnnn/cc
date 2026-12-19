@@ -8,9 +8,6 @@ allowed-tools:
   - Read
   - Grep
   - Task
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
 ---
 
 # PR ステータス報告ワークフロー
@@ -25,18 +22,6 @@ PR の現在の状態を簡潔かつ網羅的に報告する。実装内容の�
 4. **失敗やブロッカーを目立たせる** - 問題がある箇所はユーザーがすぐ気づけるようにする
 5. **次のアクションを提案する** - 報告だけでなく、何をすべきかも伝える
 6. **情報収集は subagent に委譲する** - pr-status-collector subagent にデータ取得を任せる
-
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "PR の特定", description: "引数または現在のブランチから PR を特定", activeForm: "PR を特定中" })
-TaskCreate({ subject: "PR 情報の収集", description: "pr-status-collector subagent で情報を収集", activeForm: "PR 情報を収集中" })
-TaskCreate({ subject: "ステータス報告の作成", description: "収集した情報をもとに簡潔なステータス報告を作成", activeForm: "ステータス報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 
@@ -93,9 +78,10 @@ subagent から受け取った収集結果をもとに、以下のフォーマ�
 全 <N> チェック成功
 
 [失敗がある場合はテーブルで表示]
-| チェック名 | ステータス |
-|-----------|-----------|
-| <name> | <成功/失敗/進行中/スキップ> |
+
+| チェック名 | ステータス                  |
+| ---------- | --------------------------- |
+| <name>     | <成功/失敗/進行中/スキップ> |
 
 失敗したチェックのみ、または全チェックをテーブルで表示するかは件数で判断:
 

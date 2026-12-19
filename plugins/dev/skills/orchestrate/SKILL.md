@@ -8,9 +8,6 @@ allowed-tools:
   - Glob
   - Grep
   - Task
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
   - SendMessage
   - AskUserQuestion
 ---
@@ -25,20 +22,6 @@ allowed-tools:
 2. **worker には自己完結したブリーフを渡す** - worker はメインセッションの会話を見られない。ゴール・スコープ・完了条件・制約をブリーフに全て含める
 3. **worker からは蒸留された結果のみを受け取る** - 生データが返ってきた場合も orchestrator は要点のみを利用する
 4. **判断と統合は orchestrator が行う** - worker の報告を突き合わせ、矛盾の検出、失敗の再割り当て、最終統合はメインセッションの責務
-
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ taskId: <taskId>, status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "ゴール分析と偵察", description: "ゴールの把握と軽量な現状調査", activeForm: "ゴールを分析中" })
-TaskCreate({ subject: "サブタスク分解と計画", description: "独立したサブタスクへの分解と依存関係の整理", activeForm: "計画を作成中" })
-TaskCreate({ subject: "worker へのファンアウト", description: "dev:worker を並列起動", activeForm: "worker を起動中" })
-TaskCreate({ subject: "監視と再割り当て", description: "失敗タスクの分析と再投入", activeForm: "進捗を監視中" })
-TaskCreate({ subject: "統合と報告", description: "worker の報告を統合して最終報告", activeForm: "結果を統合中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 

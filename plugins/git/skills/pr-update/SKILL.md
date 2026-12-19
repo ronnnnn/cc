@@ -7,9 +7,6 @@ allowed-tools:
   - Read
   - Glob
   - AskUserQuestion
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
 ---
 
 # PR Description 更新ワークフロー
@@ -24,24 +21,6 @@ PR の description をコミット履歴に基づいて最新の状態に更新�
 4. **ユーザーが手動で追加した情報は保持する**
 5. **自動生成であることを示す記述は追加しない**
 6. **コミットメッセージをそのままコピーするのではなく、要約・整理する**
-
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "PR の特定", description: "引数または現在のブランチから PR を特定", activeForm: "PR を特定中" })
-TaskCreate({ subject: "現在の description を取得", description: "gh pr view で PR の詳細を取得", activeForm: "description を取得中" })
-TaskCreate({ subject: "コミット履歴の確認", description: "PR に含まれる全コミットを取得", activeForm: "コミット履歴を確認中" })
-TaskCreate({ subject: "変更内容の分析", description: "変更ファイルと統計を分析", activeForm: "変更内容を分析中" })
-TaskCreate({ subject: "PR テンプレートの確認", description: "PULL_REQUEST_TEMPLATE.md を探索", activeForm: "テンプレートを確認中" })
-TaskCreate({ subject: "新しいタイトルと description の作成", description: "コミット履歴に基づいて作成", activeForm: "タイトルと description を作成中" })
-TaskCreate({ subject: "更新内容の確認", description: "ユーザーに更新内容の承認を求める", activeForm: "更新内容を確認中" })
-TaskCreate({ subject: "PR の更新", description: "gh pr edit でタイトルと description を更新", activeForm: "PR を更新中" })
-TaskCreate({ subject: "完了報告", description: "更新結果を報告", activeForm: "完了報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 

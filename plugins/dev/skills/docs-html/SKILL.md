@@ -11,9 +11,6 @@ allowed-tools:
   - Grep
   - WebFetch
   - AskUserQuestion
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
 ---
 
 # HTML ドキュメント生成ワークフロー
@@ -32,22 +29,6 @@ Markdown より HTML を選ぶ理由は「情報密度」「視覚的明確さ�
 4. **両言語を同時に内包する** - 日本語と英語の両方のテキストを HTML 内に保持し、切替ボタンで瞬時に切り替える (再ロード不要)
 5. **モバイル対応** - `viewport` メタタグと CSS のレスポンシブ設計を必ず行う
 6. **アクセシビリティ** - 適切な `lang` 属性、コントラスト比、フォーカススタイル、ARIA を確保する
-
-## 作業開始前の準備
-
-**必須:** TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、以下のステップを TaskCreate で登録する:
-
-```
-TaskCreate({ subject: "入力の取得と分析", description: "引数の資料を読み込み内容を把握", activeForm: "入力を分析中" })
-TaskCreate({ subject: "カテゴリ判定", description: "内容から適切な HTML カテゴリを決定", activeForm: "カテゴリを判定中" })
-TaskCreate({ subject: "出力先の確認", description: "AskUserQuestion で出力先パスを確認", activeForm: "出力先を確認中" })
-TaskCreate({ subject: "コンテンツ構造化と多言語化", description: "日/英 両言語のコンテンツを準備しセクション構造に整理", activeForm: "コンテンツを構造化中" })
-TaskCreate({ subject: "HTML 生成", description: "選定したテンプレートに基づき HTML を出力", activeForm: "HTML を生成中" })
-TaskCreate({ subject: "セルフチェック", description: "必須機能 (テーマ/言語切替) とリンク/構文を検証", activeForm: "セルフチェック中" })
-TaskCreate({ subject: "完了報告", description: "出力ファイル、採用カテゴリ、特記事項を報告", activeForm: "完了報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 処理フロー
 

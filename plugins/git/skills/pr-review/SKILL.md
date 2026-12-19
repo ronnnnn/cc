@@ -8,9 +8,6 @@ allowed-tools:
   - Glob
   - Grep
   - Task
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
   - AskUserQuestion
   - TeamCreate
   - TeamDelete
@@ -30,23 +27,6 @@ PR の変更を複数の AI でレビューし、指摘箇所に PR コメント
 5. **コメント投稿前に必ずユーザー承認を取る**
 6. **コメントの言語は対象リポジトリに従う** - 既存の PR やコメント履歴を確認
 7. **日本語でコメントを書く場合は `japanese-text-style` スキルに従う**
-
-## 作業開始前の準備
-
-**必須:** 作業開始前に TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。その後、TaskCreate ツールで以下のステップをタスクとして登録する:
-
-```
-TaskCreate({ subject: "PR の特定", description: "引数または現在のブランチから PR を特定", activeForm: "PR を特定中" })
-TaskCreate({ subject: "PR 差分の取得", description: "gh pr diff で差分を取得", activeForm: "PR 差分を取得中" })
-TaskCreate({ subject: "アプローチ判定", description: "変更量・内容に基づいて subagent / agent teams を選択", activeForm: "アプローチを判定中" })
-TaskCreate({ subject: "並列レビューの実行", description: "選択したアプローチで並列レビュー", activeForm: "並列レビューを実行中" })
-TaskCreate({ subject: "コメント案の作成", description: "インラインコメントと一般コメントを作成", activeForm: "コメント案を作成中" })
-TaskCreate({ subject: "ユーザー承認の取得", description: "コメント案の承認を求める", activeForm: "承認を取得中" })
-TaskCreate({ subject: "コメントの投稿", description: "GitHub API でコメントを投稿", activeForm: "コメントを投稿中" })
-TaskCreate({ subject: "完了報告", description: "レビュー結果を報告", activeForm: "完了報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 
@@ -385,10 +365,7 @@ gh pr diff <number>
 1. **[SEVERITY]** [file:line] - 説明
    - 問題: ...
    - 推奨: ...
-\`\`\`
-
-### 5. タスク完了
-TaskUpdate で自分のタスクを completed に更新する。`
+\`\`\``
 })
 ```
 
@@ -433,10 +410,7 @@ gh pr diff <number>
 1. **[SEVERITY]** [file:line] - 説明
    - 問題: ...
    - 推奨: ...
-\`\`\`
-
-### 5. タスク完了
-TaskUpdate で自分のタスクを completed に更新する。`
+\`\`\``
 })
 ```
 
@@ -481,10 +455,7 @@ gh pr diff <number>
 1. **[SEVERITY]** [file:line] - 説明
    - 問題: ...
    - 推奨: ...
-\`\`\`
-
-### 5. タスク完了
-TaskUpdate で自分のタスクを completed に更新する。`
+\`\`\``
 })
 ```
 
@@ -588,17 +559,14 @@ echo "REPO_MATCH=$REPO_MATCH"
 
 1. ToolSearch で確認: \`select:mcp__codex__codex\`
 2. 利用可能なら \`mcp__codex__codex\` を \`prompt: "/review <PR の URL>"\` で呼び出す
-3. 利用不可なら、その旨を lead に SendMessage で報告し、タスクを完了する
+3. 利用不可なら、その旨を lead に SendMessage で報告して終了する
 
 ### 4. 結果の送信
 Codex の出力を lead に SendMessage で送信する。severity マッピング:
 - critical, severe, security → CRITICAL
 - bug, error, high → HIGH
 - warning, medium → MEDIUM
-- info, suggestion, nit → LOW
-
-### 5. タスク完了
-TaskUpdate で自分のタスクを completed に更新する。`
+- info, suggestion, nit → LOW`
 })
 ```
 
@@ -617,7 +585,7 @@ Task({
 ### 1. Antigravity MCP の利用可能性確認
 ToolSearch で確認: \`select:mcp__antigravity__ask-antigravity\`
 
-利用不可の場合は、その旨を lead に SendMessage で報告し、タスクを完了する。
+利用不可の場合は、その旨を lead に SendMessage で報告して終了する。
 
 ### 2. Antigravity MCP でレビュー
 \`mcp__antigravity__ask-antigravity\` を \`prompt: "PR <PR の URL> の変更をレビューし、バグ・セキュリティ・パフォーマンス・可読性・テストの観点で file:line 付きの指摘を返してください"\` で呼び出す。
@@ -627,20 +595,17 @@ Antigravity の出力を lead に SendMessage で送信する。severity マッ�
 - critical, severe, security → CRITICAL
 - bug, error, high → HIGH
 - warning, medium → MEDIUM
-- info, suggestion, nit → LOW
-
-### 4. タスク完了
-TaskUpdate で自分のタスクを completed に更新する。`
+- info, suggestion, nit → LOW`
 })
 ```
 
 ##### B-3. 結果の収集
 
-TaskList で全 reviewer タスクの完了を待機する。各 reviewer からの SendMessage は自動的に配信される。
+起動した各 reviewer から SendMessage で最終結果または利用不可の報告を受け取る。途中の情報共有や MCP への切り替え通知は完了報告に数えない。最終報告がないまま停止した場合は idle 通知の最終回答を使う。エラー終了や回答の欠落は失敗として扱い、そのメンバーの待機を打ち切る。
 
 **10 分タイムアウト:**
 
-TaskList や SendMessage にはタイムアウトパラメータがないため、Bash で手動管理する。reviewer 起動直後に `date +%s` を実行し、開始時刻を記録する。メッセージ受信時や TaskList 確認時に再度 `date +%s` で経過時間を確認し、開始から 600 秒 (10 分) 以上経過しても結果を送信していない reviewer がいれば:
+reviewer の起動直後に Bash で `date +%s` を実行し、開始時刻を記録する。メッセージ受信時に経過時間を確認する。未報告の reviewer がいる間は、通知がなくても Bash で `sleep 30` を挟んで時刻を確認する。600 秒 (10 分) 経過しても最終報告がない reviewer には次の手順で対応する。
 
 1. `SendMessage({ type: "shutdown_request", recipient: "<reviewer-name>" })` でシャットダウンを要求
 2. その reviewer の結果なしで続行する

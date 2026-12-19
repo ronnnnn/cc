@@ -8,9 +8,9 @@
 TeamCreate({ team_name: "do-<timestamp>" })
 ```
 
-## B-2. タスクの作成と teammate の起動
+## B-2. teammate の起動
 
-各タスクに対して TaskCreate でタスクを登録し、Task で teammate を**単一メッセージ内で並列に起動**する。
+各タスクに対して Task で teammate を**単一メッセージ内で並列に起動**する。
 
 ```
 Task({
@@ -42,10 +42,7 @@ Task({
 
 **結果:**
 <詳細な結果>
-\`\`\`
-
-### タスク完了
-TaskUpdate で自分のタスクを completed に更新する。`
+\`\`\``
 })
 
 // ... 残りのタスクも同様
@@ -53,7 +50,7 @@ TaskUpdate で自分のタスクを completed に更新する。`
 
 ## B-3. 結果の収集
 
-TaskList で全 teammate タスクの完了を待機する。各 teammate からの SendMessage は自動的に配信される。
+起動した各 teammate から SendMessage で最終結果を受け取る。途中の情報共有は完了報告に数えない。最終報告がないまま停止した場合は idle 通知の最終回答を使う。エラー終了や回答の欠落は失敗として扱い、そのメンバーの待機を打ち切る。
 
 ## B-4. チームの削除
 

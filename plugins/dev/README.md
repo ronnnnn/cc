@@ -344,7 +344,7 @@ dev/
 
 ## 技術仕様
 
-| 項目       | 内容                                                                                                                                        |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| **ツール** | Bash, Read, Edit, Write, Glob, Grep, Task, WebFetch, AskUserQuestion, TaskCreate, TaskUpdate, TaskList, TeamCreate, TeamDelete, SendMessage |
-| **言語**   | 日本語 (コメント追加は既存コードのコメント言語に準拠)                                                                                       |
+| 項目       | 内容                                                                                                      |
+| ---------- | --------------------------------------------------------------------------------------------------------- |
+| **ツール** | Bash, Read, Edit, Write, Glob, Grep, Task, WebFetch, AskUserQuestion, TeamCreate, TeamDelete, SendMessage |
+| **言語**   | 日本語 (コメント追加は既存コードのコメント言語に準拠)                                                     |

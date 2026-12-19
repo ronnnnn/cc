@@ -8,9 +8,6 @@ allowed-tools:
   - Glob
   - Grep
   - AskUserQuestion
-  - TaskCreate
-  - TaskUpdate
-  - TaskList
 ---
 
 # コードコメント追加ワークフロー
@@ -24,23 +21,6 @@ allowed-tools:
 3. **既存コメントの言語に合わせる** - ファイル内の既存コメントが英語なら英語、日本語なら日本語
 4. **意図が不明なら必ず確認する** - 推測でコメントを書かず、AskUserQuestion で実装者に確認する
 5. **コメント形式は既存コードと言語のベストプラクティスに合わせる** - 既存コードのコメント形式を踏襲し、各言語の慣習に従う
-
-## 作業開始前の準備
-
-変更ファイルが 3 つ以上、または差分が大きい場合は TaskCreate ツールでステップを管理する。小規模な変更の場合はタスク登録なしで直接実行する。
-
-タスク登録する場合は、まず TaskList で残存タスクを確認し、存在する場合は全て TaskUpdate({ status: "deleted" }) で削除する。
-
-タスク登録する場合の例:
-
-```
-TaskCreate({ subject: "変更差分の取得", description: "git diff HEAD で全変更を取得し、変更ファイルを特定", activeForm: "差分を取得中" })
-TaskCreate({ subject: "差分の分析とコメント箇所の特定", description: "各変更について Why コメントが必要な箇所を特定", activeForm: "差分を分析中" })
-TaskCreate({ subject: "コメントの追加", description: "特定した箇所にコメントを追加", activeForm: "コメントを追加中" })
-TaskCreate({ subject: "完了報告", description: "追加したコメントのサマリを報告", activeForm: "完了報告を作成中" })
-```
-
-各ステップの開始時に TaskUpdate で `in_progress` に、完了時に `completed` に更新する。
 
 ## 実行手順
 
