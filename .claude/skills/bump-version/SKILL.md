@@ -8,7 +8,7 @@ description: プラグインまたはマーケットプレースのバージョ�
 ## 引数
 
 - `$ARGUMENTS` の形式: `<target> <version>` (省略可能)
-  - `<target>`: プラグイン名 (git, rules, catch-up) または `marketplace`
+  - `<target>`: marketplace に登録されたプラグイン名 (例: dev) または `marketplace`
   - `<version>`: 新しいバージョン (例: 1.6.0)
 
 ## 実行手順
@@ -17,9 +17,7 @@ description: プラグインまたはマーケットプレースのバージョ�
 
 1. `git diff --cached --name-only` と `git diff --name-only` で変更ファイル一覧を取得
 2. 変更されたファイルのパスから target を推測:
-   - `plugins/git/` 配下のファイルが変更 → target は `git`
-   - `plugins/rules/` 配下のファイルが変更 → target は `rules`
-   - `plugins/catch-up/` 配下のファイルが変更 → target は `catch-up`
+   - `plugins/<name>/` 配下の変更 → marketplace に登録済みの `<name>` (例: `plugins/dev/` なら `dev`)
    - 複数のプラグインが変更されている場合 → 各プラグインを順に更新
    - `.claude-plugin/marketplace.json` のみ変更 → target は `marketplace`
 3. 現在のバージョンを取得し、変更の種類に応じて version を推測:
